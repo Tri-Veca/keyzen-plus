@@ -1,3 +1,28 @@
+# Keyzen+
 
-app_icon aquired from
+A fork of [keyzen](https://github.com/wwwtyro/keyzen), the minimalist adaptive typing trainer.
+
+Keyzen+ keeps the original level-based practice system and adds more control over exactly what you practice and how it sounds.
+
+## Features
+
+- **A la carte character selection** - choose exactly which characters appear in the test, such as only the apostrophe and the letter A, instead of relying solely on level progression.
+- **Quick character presets** - All, Clear, Letters, Numbers, and Symbols.
+- **Letter narration** - hear each key spoken as you type, using the included audio files.
+- **Sound controls** - choose All on, All off, or Custom per-sound settings for letter narration, key clicks, and the level-up ding.
+- **Reset options** - reset your progress and stats while keeping your settings, or reset everything back to defaults.
+- **Persistent settings** - layout, character selection, and sound preferences are saved in the browser.
+- **Original features retained** - multiple keyboard layouts (QWERTY, AZERTY, Colemak, and Bepo), adaptive repetition of problem keys, HPM and accuracy stats, and adjustable required repetitions.
+
+## Running it
+
+Open `index.html` in a web browser. There is no build step and no server required.
+
+## Based on
+
+Forked from [wwwtyro/keyzen](https://github.com/wwwtyro/keyzen) by [wwwtyro](https://github.com/wwwtyro).
+
+## Credits
+
+app_icon acquired from
  http://commons.wikimedia.org/wiki/File:Crystal_Clear_app_keyboard.png
