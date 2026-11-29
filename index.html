@@ -1,0 +1,385 @@
+<!doctype html5>
+
+<!--<html manifest="keyzen.manifest">-->
+<html>
+
+    <head>
+        <title>keyzen</title>
+        <script src="jquery.js"></script>
+        <script src="keyzen.js"></script>
+		<meta charset="UTF-8">
+		<meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+
+        <style>
+
+            @font-face {
+              font-family: 'Ubuntu Monokz';
+              font-style: normal;
+              font-weight: normal;
+              src: local('Ubuntu Monokz'), local('UbuntuMono-Regular'), url('ubuntu-mono.woff') format('woff');
+            }
+
+            body {
+                background-image: url('brushed_alu.png');
+                font-family: 'Ubuntu Monokz', sans-serif;
+                padding: 0; 
+                margin: 0;
+                -webkit-touch-callout: none;
+                -webkit-user-select: none;
+                -khtml-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                user-select: none;            
+            }
+
+            #container {
+                position: relative;
+                width:100%;
+                height:100%;
+            }
+
+            #word {
+                color: #AAA;
+                position: absolute;
+                top: 50%;
+                margin-top: -64px;
+                height:128px;
+                font-size: 128px;
+                width:100%;
+                padding: 0px;
+                text-align: center;
+                margin-left: auto;
+                margin-right:auto;
+                word-wrap: break-word;
+            	text-shadow: 0px 2px 3px #000;
+            }
+            
+            .keys-hit {
+                color: #CCC;
+                font-size: 128px;
+            	text-shadow: none;
+            }
+            
+            #next-level {
+                height: 2px;
+                background-color: #f78d1d;
+                margin-left: auto;
+                margin-right:auto;
+            }
+
+            #level-chars, #layout{
+                font-size: 16px;
+                width:95%;
+                text-align: center;
+                padding-bottom: 16px;
+                margin-left: auto;
+                margin-right:auto;
+                word-wrap: break-word;
+                font-weight: bold;
+                cursor: hand;
+                color: #AAAAAA;
+            }
+            
+            #rigor {
+                font-size: 16px;
+                position: absolute;
+                right: 16px;
+                bottom: 16px;
+                color: #AAA;
+                font-weight: bold;
+                text-align: right;
+            }
+
+            #stats {
+                font-size: 16px;
+                position: absolute;
+                left: 16px;
+                bottom: 16px;
+                color: #AAA;
+                font-weight: bold;
+                text-align: right;
+            }
+            
+            #rigor-number {
+                color: #000;
+                cursor: hand;
+            }   
+
+            .currentChar {
+                border-bottom: 4px solid #f78d1d;
+            }
+            
+            .errorChar {
+                color: #FF0000;
+            }
+            
+            .goodChar {
+                color: #AAAAAA;
+            	text-shadow: 0px 1px 1px #FFF, 0px 2px 2px #FFF;
+            }
+
+            #topbar {
+                position: relative;
+                z-index: 21;
+                padding: 10px 12px 0;
+                text-align: right;
+            }
+
+            #options-toggle {
+                font-family: 'Ubuntu Monokz', sans-serif;
+                font-size: 13px;
+                font-weight: bold;
+                color: #DDD;
+                background: rgba(0, 0, 0, 0.45);
+                border: 1px solid #777;
+                border-radius: 5px;
+                padding: 6px 10px;
+                cursor: pointer;
+            }
+
+            #options-toggle:hover, #options-toggle.active {
+                color: #FFF;
+                border-color: #f78d1d;
+            }
+
+            #options-panel {
+                display: none;
+                position: fixed;
+                top: 52px;
+                right: 12px;
+                z-index: 22;
+                width: 360px;
+                max-width: calc(100vw - 24px);
+                max-height: calc(100vh - 70px);
+                overflow-y: auto;
+                box-sizing: border-box;
+                padding: 14px 16px 16px;
+                background: rgba(30, 30, 30, 0.97);
+                border: 1px solid #666;
+                border-radius: 7px;
+                box-shadow: 0 10px 34px rgba(0, 0, 0, 0.65);
+                color: #CCC;
+                font-size: 13px;
+                text-align: left;
+                cursor: default;
+            }
+
+            #options-panel.open {
+                display: block;
+            }
+
+            #options-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                margin-bottom: 10px;
+                font-size: 15px;
+                font-weight: bold;
+                color: #EEE;
+            }
+
+            #options-close {
+                font-family: 'Ubuntu Monokz', sans-serif;
+                font-size: 18px;
+                line-height: 18px;
+                color: #999;
+                background: transparent;
+                border: 0;
+                padding: 0 4px;
+                cursor: pointer;
+            }
+
+            #options-close:hover {
+                color: #FFF;
+            }
+
+            .options-section {
+                border-top: 1px solid #444;
+                padding-top: 10px;
+                margin-top: 10px;
+            }
+
+            .options-section:first-of-type {
+                border-top: 0;
+                padding-top: 0;
+                margin-top: 0;
+            }
+
+            .options-label {
+                color: #f78d1d;
+                font-weight: bold;
+                margin-bottom: 6px;
+            }
+
+            .option-btn {
+                font-family: 'Ubuntu Monokz', sans-serif;
+                font-size: 12px;
+                color: #BBB;
+                background: #333;
+                border: 1px solid #555;
+                border-radius: 4px;
+                padding: 4px 8px;
+                margin: 2px;
+                cursor: pointer;
+            }
+
+            .option-btn:hover {
+                color: #FFF;
+                border-color: #999;
+            }
+
+            .option-btn.active {
+                color: #1A1A1A;
+                background: #f78d1d;
+                border-color: #f78d1d;
+            }
+
+            #custom-grid {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 4px;
+                margin-top: 8px;
+                max-height: 190px;
+                overflow-y: auto;
+                padding-right: 4px;
+            }
+
+            #custom-grid-wrap.inactive #custom-grid {
+                opacity: 0.55;
+            }
+
+            .char-toggle {
+                min-width: 30px;
+                height: 30px;
+                padding: 0 5px;
+                font-family: 'Ubuntu Monokz', sans-serif;
+                font-size: 13px;
+                color: #BBB;
+                background: #333;
+                border: 1px solid #555;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+
+            .char-toggle:hover {
+                color: #FFF;
+                border-color: #999;
+            }
+
+            .char-toggle.selected {
+                color: #1A1A1A;
+                background: #f78d1d;
+                border-color: #f78d1d;
+            }
+
+            #custom-hint, .options-hint {
+                margin-top: 6px;
+                color: #888;
+                font-size: 12px;
+            }
+
+            .option-btn.danger {
+                color: #E8A0A0;
+                border-color: #8A4A4A;
+                background: #3A2424;
+            }
+
+            .option-btn.danger:hover {
+                color: #FFF;
+                border-color: #C05050;
+                background: #5A2A2A;
+            }
+
+            .sound-toggles {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                margin-top: 8px;
+            }
+
+            .sound-toggles label {
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                color: #CCC;
+                cursor: pointer;
+            }
+
+            .sound-toggles label.disabled {
+                color: #777;
+            }
+
+            .sound-toggles input {
+                accent-color: #f78d1d;
+                cursor: pointer;
+            }
+
+            .sound-toggles input:disabled {
+                cursor: default;
+            }
+            
+        </style>
+
+    </head>
+
+    <body>
+
+        <div id='container'>
+
+            <div id='topbar'>
+                <button type='button' id='options-toggle'>Options</button>
+            </div>
+
+            <div id='options-panel'>
+                <div id='options-header'>
+                    <span>Options</span>
+                    <button type='button' id='options-close' title='Close'>&times;</button>
+                </div>
+
+                <div class='options-section'>
+                    <div class='options-label'>Characters in the test</div>
+                    <div id='practice-modes'></div>
+                    <div id='custom-grid-wrap'>
+                        <div id='custom-actions' class='custom-actions'></div>
+                        <div id='custom-grid'></div>
+                        <div id='custom-hint'></div>
+                    </div>
+                </div>
+
+                <div class='options-section'>
+                    <div class='options-label'>Sounds</div>
+                    <div id='sound-modes'></div>
+                    <div id='sound-toggles' class='sound-toggles'></div>
+                </div>
+
+                <div class='options-section'>
+                    <div class='options-label'>Reset</div>
+                    <button type='button' id='reset-progress' class='option-btn danger'>Reset progress</button>
+                    <button type='button' id='reset-all' class='option-btn danger'>Reset everything</button>
+                    <div class='options-hint'>Reset progress clears your level, repetitions, and typing stats but keeps your layout, character selection, and sound settings.</div>
+                </div>
+            </div>
+
+            <div id='layout'>
+            </div>
+
+            <div id='level-chars'>
+            </div>
+
+            <div id='next-level'>
+            </div>
+
+            <div id='word'>
+            </div>
+            
+            <div id='rigor'>
+            </div>
+
+            <div id="stats">
+            </div>
+
+        </div>        
+
+    </body>
+    
+</html>
